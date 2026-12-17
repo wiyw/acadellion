@@ -1,4 +1,149 @@
 {
   "title": "Acadellion question bank",
-  "subjects": []
+  "subjects": [
+    {
+      "id": "art-art-fundamentals",
+      "name": "Art Fundamentals",
+      "section": "Art",
+      "file": "./questions/art/art-fundamentals.json"
+    },
+    {
+      "id": "art-finding-our-way",
+      "name": "Finding Our Way",
+      "section": "Art",
+      "file": "./questions/art/finding-our-way.json"
+    },
+    {
+      "id": "art-global-currents",
+      "name": "Global Currents",
+      "section": "Art",
+      "file": "./questions/art/global-currents.json"
+    },
+    {
+      "id": "art-traveling-for-pleasure",
+      "name": "Traveling for Pleasure",
+      "section": "Art",
+      "file": "./questions/art/traveling-for-pleasure.json"
+    },
+    {
+      "id": "art-transportation-and-technology",
+      "name": "Transportation and Technology",
+      "section": "Art",
+      "file": "./questions/art/transportation-and-technology.json"
+    },
+    {
+      "id": "economics-fundamental-economic-concepts",
+      "name": "Fundamental Economic Concepts",
+      "section": "Economics",
+      "file": "./questions/economics/fundamental-economic-concepts.json"
+    },
+    {
+      "id": "economics-microeconomics",
+      "name": "Microeconomics",
+      "section": "Economics",
+      "file": "./questions/economics/microeconomics.json"
+    },
+    {
+      "id": "economics-macroeconomics",
+      "name": "Macroeconomics",
+      "section": "Economics",
+      "file": "./questions/economics/macroeconomics.json"
+    },
+    {
+      "id": "economics-the-economics-of-transportation",
+      "name": "The Economics of Transportation",
+      "section": "Economics",
+      "file": "./questions/economics/the-economics-of-transportation.json"
+    },
+    {
+      "id": "literature-journeys-quests-and-travel-in-literature",
+      "name": "Journeys, Quests, and Travel in Literature",
+      "section": "Literature",
+      "file": "./questions/literature/journeys-quests-and-travel-in-literature.json"
+    },
+    {
+      "id": "literature-kazuo-ishiguro-s-the-remains-of-the-day-1989",
+      "name": "Kazuo Ishiguro's The Remains of the Day (1989)",
+      "section": "Literature",
+      "file": "./questions/literature/kazuo-ishiguro-s-the-remains-of-the-day-1989.json"
+    },
+    {
+      "id": "literature-shorter-selections",
+      "name": "Shorter Selections",
+      "section": "Literature",
+      "file": "./questions/literature/shorter-selections.json"
+    },
+    {
+      "id": "math-general-mathematics",
+      "name": "General Mathematics",
+      "section": "Math",
+      "file": "./questions/math/general-mathematics.json"
+    },
+    {
+      "id": "math-geometry",
+      "name": "Geometry",
+      "section": "Math",
+      "file": "./questions/math/geometry.json"
+    },
+    {
+      "id": "math-calculus",
+      "name": "Calculus",
+      "section": "Math",
+      "file": "./questions/math/calculus.json"
+    },
+    {
+      "id": "science-the-biology-of-animal-behavior",
+      "name": "The Biology of Animal Behavior",
+      "section": "Science",
+      "file": "./questions/science/the-biology-of-animal-behavior.json"
+    },
+    {
+      "id": "science-expressions-of-behavior",
+      "name": "Expressions of Behavior",
+      "section": "Science",
+      "file": "./questions/science/expressions-of-behavior.json"
+    },
+    {
+      "id": "science-migratory-behavior",
+      "name": "Migratory Behavior",
+      "section": "Science",
+      "file": "./questions/science/migratory-behavior.json"
+    },
+    {
+      "id": "social-science-thinking-geographically",
+      "name": "Thinking Geographically",
+      "section": "Social Science",
+      "file": "./questions/social-science/thinking-geographically.json"
+    },
+    {
+      "id": "social-science-cultural-patterns-and-processes",
+      "name": "Cultural Patterns and Processes",
+      "section": "Social Science",
+      "file": "./questions/social-science/cultural-patterns-and-processes.json"
+    },
+    {
+      "id": "social-science-population-patterns-and-processes",
+      "name": "Population Patterns and Processes",
+      "section": "Social Science",
+      "file": "./questions/social-science/population-patterns-and-processes.json"
+    },
+    {
+      "id": "social-science-migration-patterns-and-processes",
+      "name": "Migration Patterns and Processes",
+      "section": "Social Science",
+      "file": "./questions/social-science/migration-patterns-and-processes.json"
+    },
+    {
+      "id": "social-science-migration-case-studies",
+      "name": "Migration Case Studies",
+      "section": "Social Science",
+      "file": "./questions/social-science/migration-case-studies.json"
+    },
+    {
+      "id": "mixed",
+      "name": "Mixed Super Quiz",
+      "mixed": true,
+      "blurb": "Seven prompts across the sections - the AcDec Super Quiz experience."
+    }
+  ]
 }

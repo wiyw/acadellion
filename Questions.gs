@@ -5,8 +5,13 @@
  *
  * Sheet setup:
  *   Tab "Questions" with the columns
- *     Subject | Prompt | Answer | Aliases | Tier
- *   - Rows with the same Subject and Prompt belong to the same prompt.
+ *     Section | Subsection | Prompt | Answer | Aliases | Tier
+ *   - Section is the AcDec subject (Art, Economics, ...); Subsection is the
+ *     part of the Power Guide (Art Fundamentals, ...). Both are optional to
+ *     fill for a general question - use any label you like.
+ *   - Rows with the same Section, Subsection and Prompt belong to the same prompt.
+ *   - Rows with no Prompt and no Answer are ignored, so a template with the
+ *     sections pre-filled can be imported as-is.
  *   - Aliases are other accepted forms, separated with | or ;
  *     (for example: Washington | George Washington).
  *   - Tier is one of, rarest first:
@@ -22,7 +27,7 @@
  */
 
 var SHEET_NAME = "Questions";
-var HEADERS = ["Subject", "Prompt", "Answer", "Aliases", "Tier"];
+var HEADERS = ["Section", "Subsection", "Prompt", "Answer", "Aliases", "Tier"];
 
 var TIER_IDS = {
   "one in an acadellion": "one-in-an-acadellion",
@@ -46,10 +51,15 @@ function doGet(e) {
 
     for (var i = 0; i < rows.length; i++) {
       var row = rows[i];
-      var subjectKey = row.subject.toLowerCase();
+      var subjectKey = row.section.toLowerCase() + "||" + row.subsection.toLowerCase();
       if (!(subjectKey in subjectIndex)) {
         subjectIndex[subjectKey] = subjects.length;
-        subjects.push({ id: slug(row.subject), name: row.subject, prompts: [] });
+        subjects.push({
+          id: slug(row.section) + "-" + slug(row.subsection),
+          name: row.subsection,
+          section: row.section,
+          prompts: []
+        });
       }
       var subject = subjects[subjectIndex[subjectKey]];
 
@@ -77,23 +87,25 @@ function readQuestionRows() {
   var rows = [];
   for (var i = 1; i < values.length; i++) {
     var line = i + 1;
-    var subject = String(values[i][0] || "").trim();
-    var prompt = String(values[i][1] || "").trim();
-    var answer = String(values[i][2] || "").trim();
-    if (!subject && !prompt && !answer) continue;
-    if (!subject || !prompt || !answer) {
-      throw new Error("Row " + line + " needs a Subject, a Prompt and an Answer.");
+    var section = String(values[i][0] || "").trim();
+    var subsection = String(values[i][1] || "").trim();
+    var prompt = String(values[i][2] || "").trim();
+    var answer = String(values[i][3] || "").trim();
+    if (!prompt && !answer) continue;
+    if (!section || !prompt || !answer) {
+      throw new Error("Row " + line + " needs a Section, a Prompt and an Answer.");
     }
-    var aliases = String(values[i][3] || "")
+    var aliases = String(values[i][4] || "")
       .split(/[|;]/)
       .map(function (alias) { return alias.trim(); })
       .filter(function (alias) { return alias.length > 0; });
     rows.push({
-      subject: subject,
+      section: section,
+      subsection: subsection || "General",
       prompt: prompt,
       answer: answer,
       aliases: aliases,
-      tier: normalizeTier(String(values[i][4] || ""), line)
+      tier: normalizeTier(String(values[i][5] || ""), line)
     });
   }
   return rows;

@@ -595,6 +595,7 @@ async function loadQuestionSheet() {
     subjects.push({
       id: id || `sheet-subject-${subjects.length + 1}`,
       name,
+      section: typeof raw.section === "string" && raw.section.trim() ? raw.section.trim() : "",
       blurb: typeof raw.blurb === "string" && raw.blurb.trim() ? raw.blurb.trim() : "Loaded from your Google Sheet.",
       prompts,
     });
@@ -642,7 +643,6 @@ function loadSubjectFile(subject) {
       const prompts = rawPrompts
         .map((raw) => normalizePrompt(raw, fileSubject))
         .filter(Boolean);
-      if (!prompts.length) throw new Error(`${subject.file} has no usable prompts`);
       return { subject: fileSubject, prompts };
     })();
     subjectFileCache.set(subject.file, promise);
@@ -665,20 +665,27 @@ async function buildRound(subject) {
 
   if (subject.mixed) {
     const loaded = await Promise.allSettled(subjectEntries.map((entry) => loadSubjectFile(entry)));
-    const files = loaded.filter((r) => r.status === "fulfilled").map((r) => r.value);
-    if (!files.length) throw new Error("No subject files could be loaded for the Super Quiz");
+    const bySection = new Map();
+    loaded.forEach((result, i) => {
+      if (result.status !== "fulfilled" || !result.value.prompts.length) return;
+      const section = subjectEntries[i].section || subjectEntries[i].name;
+      if (!bySection.has(section)) bySection.set(section, []);
+      bySection.get(section).push(...result.value.prompts);
+    });
+    if (!bySection.size) throw new Error("no section has prompts yet");
 
     const picks = [];
-    for (const file of shuffle(files)) {
-      const prompt = file.prompts[Math.floor(Math.random() * file.prompts.length)];
-      if (prompt) picks.push(prompt);
+    for (const prompts of shuffle([...bySection.values()])) {
+      picks.push(prompts[Math.floor(Math.random() * prompts.length)]);
     }
-    const rest = shuffle(files.flatMap((file) => file.prompts).filter((p) => !picks.includes(p)));
+    const allPrompts = [...bySection.values()].flat();
+    const rest = shuffle(allPrompts.filter((prompt) => !picks.includes(prompt)));
     const pool = picks.concat(rest);
     return fillTo(pool.slice(0, ROUNDS_PER_GAME), ROUNDS_PER_GAME, pool);
   }
 
   const file = await loadSubjectFile(subject);
+  if (!file.prompts.length) throw new Error(`no prompts in ${subject.name} yet`);
   const pool = shuffle(file.prompts);
   return fillTo(pool.slice(0, ROUNDS_PER_GAME), ROUNDS_PER_GAME, pool);
 }
@@ -691,6 +698,7 @@ const state = {
   screen: "home",
   subjectId: null,
   subjectName: "",
+  sectionName: "",
   prompts: [],
   index: 0,
   total: 0,
@@ -764,9 +772,26 @@ function selectedSubject() {
 }
 
 function populateSubjectSelect() {
-  els.subjectSelect.innerHTML = manifestSubjects
-    .map((subject) => `<option value="${esc(subject.id)}">${esc(subject.name)}</option>`)
-    .join("");
+  const groups = new Map();
+  const ungrouped = [];
+  let mixed = null;
+  for (const subject of manifestSubjects) {
+    if (subject.mixed) {
+      mixed = subject;
+    } else if (subject.section) {
+      if (!groups.has(subject.section)) groups.set(subject.section, []);
+      groups.get(subject.section).push(subject);
+    } else {
+      ungrouped.push(subject);
+    }
+  }
+  const option = (subject) => `<option value="${esc(subject.id)}">${esc(subject.name)}</option>`;
+  let html = ungrouped.map(option).join("");
+  for (const [section, subjects] of groups) {
+    html += `<optgroup label="${esc(section)}">${subjects.map(option).join("")}</optgroup>`;
+  }
+  if (mixed) html += option(mixed);
+  els.subjectSelect.innerHTML = html;
   els.subjectSelect.disabled = !manifestSubjects.length;
   els.startBtn.disabled = !manifestSubjects.length;
   updateSubjectBlurb();
@@ -775,7 +800,7 @@ function populateSubjectSelect() {
 function updateSubjectBlurb() {
   const subject = selectedSubject();
   els.subjectBlurb.textContent = subject
-    ? (subject.blurb || "Seven prompts drawn from this subject's question bank.")
+    ? (subject.blurb || `Seven prompts drawn from ${subject.name}.`)
     : "";
 }
 
@@ -787,7 +812,8 @@ async function startGame() {
   try {
     const prompts = await buildRound(subject);
     state.subjectId = subject.id;
-    state.subjectName = subject.name;
+    state.subjectName = subject.section ? `${subject.section} - ${subject.name}` : subject.name;
+    state.sectionName = subject.section || subject.name;
     state.prompts = prompts;
     state.index = 0;
     state.total = 0;
@@ -1215,7 +1241,7 @@ async function submitScore(event) {
       method: "POST",
       // No Content-Type header on purpose: the body goes as text/plain,
       // which Google Apps Script accepts without a CORS preflight.
-      body: JSON.stringify({ name, subject: state.subjectName, score: state.total }),
+      body: JSON.stringify({ name, subject: state.sectionName, score: state.total }),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json().catch(() => ({}));
@@ -1256,9 +1282,10 @@ function renderZoneList() {
 }
 
 function populateLeaderboardFilter() {
+  const sections = [...new Set(manifestSubjects.map((subject) => subject.section || subject.name))];
   els.leaderboardFilter.innerHTML =
     `<option value="">All Subjects</option>` +
-    manifestSubjects.map((subject) => `<option value="${esc(subject.name)}">${esc(subject.name)}</option>`).join("");
+    sections.map((section) => `<option value="${esc(section)}">${esc(section)}</option>`).join("");
 }
 
 function syncSoundButton() {
