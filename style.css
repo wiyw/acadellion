@@ -706,6 +706,9 @@ td.num { color: var(--faint); width: 2ch; }
 
 .personal-best { color: var(--mint); }
 
+.sheet-link-row { margin: 10px 0 0; }
+.sheet-link-row a { letter-spacing: 0.04em; }
+
 .history-list .when { color: var(--faint); font-size: 0.85rem; white-space: nowrap; }
 
 .center-row { justify-content: center; display: flex; margin-top: 8px; }

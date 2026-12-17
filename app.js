@@ -27,7 +27,7 @@
  * Paste the URL printed when you deploy Code.gs as a Web App
  * (Execute as: Me / Who has access: Anyone). See README.md.
  */
-const APPS_SCRIPT_URL = "";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby-ox9NWbyQWLe0Luj3NTaxoa8FYaHwhPCL0B-e9ux9lXWUaR_VZCtHZYvTVplQWOFgmw/exec";
 
 /**
  * Google Sheet question bank (optional). Deploy Questions.gs as a Web App

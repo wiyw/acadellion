@@ -71,6 +71,11 @@ subpath such as `/acadellion/`.
 
 ## Class leaderboard (Google Sheets + Apps Script)
 
+The class score sheet lives at
+[Acadellion Leaderboard](https://docs.google.com/spreadsheets/d/1nSDdVR59WAgKIRVUjqyx3h8XfF6w2pjUOO_NQicVxy0/edit?usp=sharing)
+and is linked from the end screen of the site. The deployed Web App URL is already
+set in `app.js` (`APPS_SCRIPT_URL`).
+
 The leaderboard is optional. Without it, Acadellion still saves your run history to
 `localStorage` and shows your personal best and recent runs.
 
