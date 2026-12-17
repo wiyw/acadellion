@@ -29,6 +29,14 @@
  */
 const APPS_SCRIPT_URL = "";
 
+/**
+ * Google Sheet question bank (optional). Deploy Questions.gs as a Web App
+ * and paste its URL here to load every subject from your sheet instead of
+ * the local questions/ folder. Leave empty ("") to use questions/manifest.json.
+ * See README.md.
+ */
+const QUESTIONS_SHEET_URL = "";
+
 const ROUNDS_PER_GAME = 7;
 const SECONDS_PER_PROMPT = 25;
 const METERS_PER_POINT = 10;
@@ -551,6 +559,9 @@ const scene = (() => {
    questions/manifest.json lists the subjects. Each subject file is
    { "subject": "Science", "prompts": [ { prompt, answers: [
      { text, aliases: [], tier } ] } ] }.
+   If QUESTIONS_SHEET_URL is set, the whole bank is read from that
+   Google Apps Script endpoint instead (Questions.gs), one JSON reply
+   shaped { "subjects": [ { "id", "name", "prompts": [...] } ] }.
    "Mixed Super Quiz" is built in: one random prompt from each
    subject file, no separate JSON needed.
 ------------------------------------------------------------------ */
@@ -564,6 +575,39 @@ async function loadManifest() {
   const data = await response.json();
   const subjects = Array.isArray(data) ? data : data.subjects;
   return (Array.isArray(subjects) ? subjects : []).filter((s) => s && s.id && s.name);
+}
+
+async function loadQuestionSheet() {
+  const response = await fetch(QUESTIONS_SHEET_URL, { cache: "no-store" });
+  if (!response.ok) throw new Error(`Google Sheet question bank (HTTP ${response.status})`);
+  const data = await response.json();
+  if (data && data.ok === false) throw new Error(data.error || "The sheet rejected the request");
+  const rawSubjects = Array.isArray(data) ? data : data.subjects;
+  const subjects = [];
+  for (const raw of Array.isArray(rawSubjects) ? rawSubjects : []) {
+    if (!raw || !raw.name) continue;
+    const name = String(raw.name).trim();
+    const prompts = (Array.isArray(raw.prompts) ? raw.prompts : [])
+      .map((prompt) => normalizePrompt(prompt, name))
+      .filter(Boolean);
+    if (!prompts.length) continue;
+    const id = String(raw.id || name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    subjects.push({
+      id: id || `sheet-subject-${subjects.length + 1}`,
+      name,
+      blurb: typeof raw.blurb === "string" && raw.blurb.trim() ? raw.blurb.trim() : "Loaded from your Google Sheet.",
+      prompts,
+    });
+  }
+  if (subjects.length) {
+    subjects.push({
+      id: "mixed",
+      name: "Mixed Super Quiz",
+      mixed: true,
+      blurb: "Seven prompts, one from each subject - the AcDec Super Quiz experience.",
+    });
+  }
+  return subjects;
 }
 
 function normalizePrompt(raw, fallbackSubject) {
@@ -584,6 +628,9 @@ function normalizePrompt(raw, fallbackSubject) {
 }
 
 function loadSubjectFile(subject) {
+  if (Array.isArray(subject.prompts)) {
+    return Promise.resolve({ subject: subject.name, prompts: subject.prompts });
+  }
   if (!subject.file) return Promise.reject(new Error(`No question file for ${subject.name}`));
   if (!subjectFileCache.has(subject.file)) {
     const promise = (async () => {
@@ -1268,15 +1315,20 @@ async function init() {
   scene.start();
 
   try {
-    manifestSubjects = await loadManifest();
-    if (!manifestSubjects.length) throw new Error("The manifest lists no subjects");
+    manifestSubjects = QUESTIONS_SHEET_URL ? await loadQuestionSheet() : await loadManifest();
+    if (!manifestSubjects.length) {
+      els.subjectSelect.innerHTML = `<option>No subjects yet</option>`;
+      els.subjectBlurb.textContent =
+        "Add question files to questions/ and list them in questions/manifest.json, or link a Google Sheet with Questions.gs (see README.md).";
+      return;
+    }
     populateSubjectSelect();
     populateLeaderboardFilter();
   } catch (error) {
     els.subjectSelect.innerHTML = `<option>Questions unavailable</option>`;
     els.subjectBlurb.textContent =
-      "Couldn't load the question bank. Serve this folder over HTTP (not file://) and check questions/manifest.json. See README.md.";
-    toast(`Couldn't load the question manifest: ${error.message}`);
+      "Couldn't load the question bank. Serve this folder over HTTP (not file://) and check questions/manifest.json or QUESTIONS_SHEET_URL. See README.md.";
+    toast(`Couldn't load the question bank: ${error.message}`);
   }
 }
 

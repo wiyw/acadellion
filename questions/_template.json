@@ -1,0 +1,29 @@
+{
+  "_instructions": "Acadellion question template. Copy this file, rename it (for example questions/general.json), add it to questions/manifest.json if it is a new subject, and replace the examples. Keep at least 7 prompts per subject file so every dive fills 7 rounds. 'subject' is optional everywhere: at the top of the file it names the whole section; on a single prompt it labels just that prompt, so a general prompt can live in any file. Answer tiers, rarest first: one-in-an-acadellion (100), deep-cut (85), rare (60), schooler (30), too-clever (15), plankton (10). 'aliases' are other accepted forms: last name only, abbreviations, alternate spellings.",
+  "subject": "General",
+  "prompts": [
+    {
+      "prompt": "Name a moon of Saturn.",
+      "subject": "Science",
+      "answers": [
+        { "text": "Titan", "aliases": ["Saturn VI"], "tier": "plankton" },
+        { "text": "Enceladus", "aliases": [], "tier": "schooler" },
+        { "text": "Mimas", "aliases": [], "tier": "rare" },
+        { "text": "Iapetus", "aliases": [], "tier": "deep-cut" },
+        { "text": "Hyperion", "aliases": [], "tier": "one-in-an-acadellion" },
+        { "text": "Pan", "aliases": [], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Replace me: write a prompt that has several valid answers.",
+      "answers": [
+        { "text": "The rarest answer", "aliases": ["Another accepted form"], "tier": "one-in-an-acadellion" },
+        { "text": "An obscure answer", "aliases": [], "tier": "deep-cut" },
+        { "text": "A rarer answer", "aliases": [], "tier": "rare" },
+        { "text": "A solid answer", "aliases": [], "tier": "schooler" },
+        { "text": "A clever edge case", "aliases": [], "tier": "too-clever" },
+        { "text": "The obvious answer", "aliases": [], "tier": "plankton" }
+      ]
+    }
+  ]
+}

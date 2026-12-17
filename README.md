@@ -37,8 +37,10 @@ index.html            the app shell
 style.css             the pixel-ocean look
 app.js                game logic, matching, audio, ocean scene, leaderboard
 questions/manifest.json   subject list that fills the start-screen dropdown
-questions/*.json      question banks (science is fully stocked; the rest are starters)
+questions/_template.json  copy-me template for submitting new questions
+questions/*.json      your question banks (none ship by default)
 Code.gs               Google Apps Script backend for the class leaderboard
+Questions.gs          Google Apps Script backend that serves questions from a Sheet
 ```
 
 ## Run it locally
@@ -100,7 +102,8 @@ the leaderboard and stay fully local.
 
 ## Adding AcDec questions
 
-Questions live in `questions/<subject>.json`. Each file looks like:
+The question bank starts empty - everything in it is yours. Questions live in
+`questions/<subject>.json`. Each file looks like:
 
 ```json
 {
@@ -123,6 +126,18 @@ Questions live in `questions/<subject>.json`. Each file looks like:
 - `tier` is one of `plankton`, `too-clever`, `schooler`, `rare`, `deep-cut`,
   `one-in-an-acadellion`. The tier decides the points for everyone who matches that answer.
 
+### Submitting questions with the template
+
+`questions/_template.json` is a copy-me starter: it is general on purpose (any
+topic works, like the original Krillion prompts), and every tier is shown once.
+Copy it, rename it, and edit the prompts.
+
+`subject` is optional everywhere:
+
+- At the **top of the file** it names the whole section (`"subject": "General"`).
+- On a **single prompt** it labels just that prompt (`"subject": "Science"`), so
+  general questions can live in any file and still show their section during play.
+
 Keep at least **7 prompts** in a subject file so every dive can fill its 7 rounds.
 To add a brand-new subject, create `questions/my-subject.json` and add an entry to
 `questions/manifest.json`:
@@ -133,6 +148,31 @@ To add a brand-new subject, create `questions/my-subject.json` and add an entry 
 
 **Mixed Super Quiz** needs no file: it draws one random prompt from each subject listed
 in the manifest.
+
+## Load questions from your own Google Sheet
+
+Instead of editing JSON files you can keep every question in a Google Sheet and have
+Acadellion read it directly.
+
+1. Create a Google Sheet and add a tab named `Questions` with the columns
+   `Subject | Prompt | Answer | Aliases | Tier` - one row per accepted answer.
+   Rows with the same Subject and Prompt are answers of the same prompt; separate
+   aliases with `|` or `;`. Tier is `One in an Acadellion`, `Deep Cut`, `Rare`,
+   `Schooler`, `Too Clever` or `Plankton`.
+2. In the Sheet: **Extensions → Apps Script**, paste in `Questions.gs`, and save.
+3. **Deploy → New deployment → Web app** with **Execute as: Me** and
+   **Who has access: Anyone**; copy the Web App URL.
+4. Open `app.js` and paste the URL into:
+
+   ```js
+   const QUESTIONS_SHEET_URL = "https://script.google.com/macros/s/…/exec";
+   ```
+
+That's it. With the constant set, the app ignores `questions/manifest.json` and builds
+the subject dropdown from your sheet; it re-reads the sheet on every page load, so edits
+appear without touching the repo. Leave the constant empty (`""`) to use the local
+files again. (The leaderboard and the question bank can each use their own deployment,
+or the same Sheet with a second Web App.)
 
 ## Credits
 
