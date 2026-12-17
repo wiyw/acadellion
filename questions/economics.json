@@ -1,0 +1,82 @@
+{
+  "subject": "Economics",
+  "prompts": [
+    {
+      "prompt": "Name a factor of production.",
+      "answers": [
+        { "text": "labor", "aliases": ["labour"], "tier": "plankton" },
+        { "text": "capital", "aliases": ["physical capital"], "tier": "schooler" },
+        { "text": "land", "aliases": ["natural resources"], "tier": "rare" },
+        { "text": "entrepreneurship", "aliases": ["entrepreneurial ability"], "tier": "deep-cut" },
+        { "text": "human capital", "aliases": [], "tier": "too-clever" },
+        { "text": "technology", "aliases": ["knowledge"], "tier": "one-in-an-acadellion" }
+      ]
+    },
+    {
+      "prompt": "Name a market structure.",
+      "answers": [
+        { "text": "monopoly", "aliases": [], "tier": "plankton" },
+        { "text": "perfect competition", "aliases": ["pure competition"], "tier": "schooler" },
+        { "text": "oligopoly", "aliases": [], "tier": "rare" },
+        { "text": "monopolistic competition", "aliases": [], "tier": "deep-cut" },
+        { "text": "monopsony", "aliases": [], "tier": "one-in-an-acadellion" },
+        { "text": "duopoly", "aliases": [], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name a function of money.",
+      "answers": [
+        { "text": "medium of exchange", "aliases": [], "tier": "plankton" },
+        { "text": "store of value", "aliases": [], "tier": "schooler" },
+        { "text": "unit of account", "aliases": ["measure of value"], "tier": "rare" },
+        { "text": "standard of deferred payment", "aliases": [], "tier": "one-in-an-acadellion" },
+        { "text": "fiat money", "aliases": [], "tier": "deep-cut" },
+        { "text": "legal tender", "aliases": [], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name something that shifts the demand curve.",
+      "answers": [
+        { "text": "income", "aliases": ["consumer income"], "tier": "plankton" },
+        { "text": "consumer tastes", "aliases": ["preferences", "tastes"], "tier": "schooler" },
+        { "text": "price of a substitute", "aliases": ["price of substitutes"], "tier": "rare" },
+        { "text": "price of a complement", "aliases": ["price of complements"], "tier": "deep-cut" },
+        { "text": "expectations", "aliases": ["consumer expectations"], "tier": "one-in-an-acadellion" },
+        { "text": "price of the good itself", "aliases": ["price"], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name a type of unemployment.",
+      "answers": [
+        { "text": "structural unemployment", "aliases": ["structural"], "tier": "plankton" },
+        { "text": "frictional unemployment", "aliases": ["frictional"], "tier": "schooler" },
+        { "text": "cyclical unemployment", "aliases": ["cyclical"], "tier": "rare" },
+        { "text": "seasonal unemployment", "aliases": ["seasonal"], "tier": "deep-cut" },
+        { "text": "disguised unemployment", "aliases": ["disguised"], "tier": "one-in-an-acadellion" },
+        { "text": "classical unemployment", "aliases": ["classical"], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name a monetary policy tool of the Federal Reserve.",
+      "answers": [
+        { "text": "open market operations", "aliases": ["OMO"], "tier": "plankton" },
+        { "text": "discount rate", "aliases": [], "tier": "schooler" },
+        { "text": "reserve requirements", "aliases": ["required reserve ratio"], "tier": "rare" },
+        { "text": "interest on reserves", "aliases": ["IOR", "IOER"], "tier": "deep-cut" },
+        { "text": "quantitative easing", "aliases": ["QE"], "tier": "too-clever" },
+        { "text": "forward guidance", "aliases": [], "tier": "one-in-an-acadellion" }
+      ]
+    },
+    {
+      "prompt": "Name a macroeconomic indicator.",
+      "answers": [
+        { "text": "GDP", "aliases": ["gross domestic product"], "tier": "plankton" },
+        { "text": "unemployment rate", "aliases": [], "tier": "schooler" },
+        { "text": "consumer price index", "aliases": ["CPI"], "tier": "rare" },
+        { "text": "producer price index", "aliases": ["PPI"], "tier": "deep-cut" },
+        { "text": "purchasing managers index", "aliases": ["PMI"], "tier": "one-in-an-acadellion" },
+        { "text": "Gini coefficient", "aliases": ["Gini index"], "tier": "too-clever" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "subject": "Music",
+  "prompts": [
+    {
+      "prompt": "Name a composer of the Classical era.",
+      "answers": [
+        { "text": "Wolfgang Amadeus Mozart", "aliases": ["Mozart"], "tier": "plankton" },
+        { "text": "Joseph Haydn", "aliases": ["Haydn"], "tier": "schooler" },
+        { "text": "Ludwig van Beethoven", "aliases": ["Beethoven"], "tier": "rare" },
+        { "text": "Christoph Willibald Gluck", "aliases": ["Gluck"], "tier": "deep-cut" },
+        { "text": "Johann Stamitz", "aliases": ["Stamitz"], "tier": "one-in-an-acadellion" },
+        { "text": "Carl Philipp Emanuel Bach", "aliases": ["C.P.E. Bach"], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name a dynamic marking in music.",
+      "answers": [
+        { "text": "forte", "aliases": ["f"], "tier": "plankton" },
+        { "text": "piano", "aliases": ["p"], "tier": "schooler" },
+        { "text": "mezzo-forte", "aliases": ["mf"], "tier": "rare" },
+        { "text": "pianissimo", "aliases": ["pp"], "tier": "deep-cut" },
+        { "text": "sforzando", "aliases": ["sfz", "sforzato"], "tier": "one-in-an-acadellion" },
+        { "text": "fortepiano", "aliases": ["fp"], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name a woodwind instrument.",
+      "answers": [
+        { "text": "flute", "aliases": [], "tier": "plankton" },
+        { "text": "clarinet", "aliases": [], "tier": "schooler" },
+        { "text": "oboe", "aliases": [], "tier": "rare" },
+        { "text": "bassoon", "aliases": [], "tier": "deep-cut" },
+        { "text": "contrabassoon", "aliases": ["double bassoon"], "tier": "one-in-an-acadellion" },
+        { "text": "saxophone", "aliases": ["sax"], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name a period of Western art music.",
+      "answers": [
+        { "text": "Baroque", "aliases": [], "tier": "plankton" },
+        { "text": "Classical", "aliases": ["Classical era"], "tier": "schooler" },
+        { "text": "Romantic", "aliases": ["Romantic era"], "tier": "rare" },
+        { "text": "Renaissance", "aliases": [], "tier": "deep-cut" },
+        { "text": "Medieval", "aliases": [], "tier": "one-in-an-acadellion" },
+        { "text": "Impressionist", "aliases": ["Impressionism"], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name a tempo marking.",
+      "answers": [
+        { "text": "allegro", "aliases": [], "tier": "plankton" },
+        { "text": "andante", "aliases": [], "tier": "schooler" },
+        { "text": "adagio", "aliases": [], "tier": "rare" },
+        { "text": "presto", "aliases": [], "tier": "deep-cut" },
+        { "text": "larghissimo", "aliases": [], "tier": "one-in-an-acadellion" },
+        { "text": "rubato", "aliases": [], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name an opera composer.",
+      "answers": [
+        { "text": "Giuseppe Verdi", "aliases": ["Verdi"], "tier": "plankton" },
+        { "text": "Giacomo Puccini", "aliases": ["Puccini"], "tier": "schooler" },
+        { "text": "Richard Wagner", "aliases": ["Wagner"], "tier": "rare" },
+        { "text": "Claudio Monteverdi", "aliases": ["Monteverdi"], "tier": "deep-cut" },
+        { "text": "Francesco Cavalli", "aliases": ["Cavalli"], "tier": "one-in-an-acadellion" },
+        { "text": "John Adams", "aliases": [], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name a musical form.",
+      "answers": [
+        { "text": "sonata form", "aliases": ["sonata"], "tier": "plankton" },
+        { "text": "fugue", "aliases": [], "tier": "schooler" },
+        { "text": "rondo", "aliases": [], "tier": "rare" },
+        { "text": "theme and variations", "aliases": ["variations"], "tier": "deep-cut" },
+        { "text": "passacaglia", "aliases": [], "tier": "one-in-an-acadellion" },
+        { "text": "through-composed", "aliases": [], "tier": "too-clever" }
+      ]
+    }
+  ]
+}

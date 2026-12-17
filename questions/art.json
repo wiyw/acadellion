@@ -1,0 +1,83 @@
+{
+  "subject": "Art",
+  "prompts": [
+    {
+      "prompt": "Name a painter of the Italian High Renaissance.",
+      "answers": [
+        { "text": "Leonardo da Vinci", "aliases": ["Leonardo", "da Vinci"], "tier": "plankton" },
+        { "text": "Michelangelo", "aliases": ["Michelangelo Buonarroti"], "tier": "schooler" },
+        { "text": "Raphael", "aliases": ["Raffaello Sanzio"], "tier": "rare" },
+        { "text": "Titian", "aliases": ["Tiziano Vecelli"], "tier": "deep-cut" },
+        { "text": "Sofonisba Anguissola", "aliases": ["Anguissola"], "tier": "one-in-an-acadellion" },
+        { "text": "Pontormo", "aliases": ["Jacopo da Pontormo"], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name an element of art.",
+      "answers": [
+        { "text": "color", "aliases": ["colour"], "tier": "plankton" },
+        { "text": "line", "aliases": [], "tier": "schooler" },
+        { "text": "shape", "aliases": [], "tier": "rare" },
+        { "text": "texture", "aliases": [], "tier": "deep-cut" },
+        { "text": "value", "aliases": ["tone"], "tier": "one-in-an-acadellion" },
+        { "text": "form", "aliases": [], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name an Impressionist painter.",
+      "answers": [
+        { "text": "Claude Monet", "aliases": ["Monet"], "tier": "plankton" },
+        { "text": "Edgar Degas", "aliases": ["Degas"], "tier": "schooler" },
+        { "text": "Pierre-Auguste Renoir", "aliases": ["Renoir"], "tier": "rare" },
+        { "text": "Camille Pissarro", "aliases": ["Pissarro"], "tier": "deep-cut" },
+        { "text": "Berthe Morisot", "aliases": ["Morisot"], "tier": "deep-cut" },
+        { "text": "Gustave Caillebotte", "aliases": ["Caillebotte"], "tier": "one-in-an-acadellion" },
+        { "text": "Alfred Sisley", "aliases": ["Sisley"], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name a classical order of Greek or Roman architecture.",
+      "answers": [
+        { "text": "Doric", "aliases": ["Doric order"], "tier": "plankton" },
+        { "text": "Ionic", "aliases": ["Ionic order"], "tier": "schooler" },
+        { "text": "Corinthian", "aliases": ["Corinthian order"], "tier": "rare" },
+        { "text": "Tuscan", "aliases": ["Tuscan order"], "tier": "deep-cut" },
+        { "text": "Composite", "aliases": ["Composite order"], "tier": "one-in-an-acadellion" },
+        { "text": "caryatid", "aliases": [], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name a color of the visible spectrum.",
+      "answers": [
+        { "text": "red", "aliases": [], "tier": "plankton" },
+        { "text": "blue", "aliases": [], "tier": "schooler" },
+        { "text": "yellow", "aliases": [], "tier": "rare" },
+        { "text": "violet", "aliases": [], "tier": "deep-cut" },
+        { "text": "indigo", "aliases": [], "tier": "one-in-an-acadellion" },
+        { "text": "magenta", "aliases": [], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name a drawing medium.",
+      "answers": [
+        { "text": "pencil", "aliases": ["graphite"], "tier": "plankton" },
+        { "text": "charcoal", "aliases": [], "tier": "schooler" },
+        { "text": "ink", "aliases": ["pen and ink"], "tier": "rare" },
+        { "text": "pastel", "aliases": [], "tier": "deep-cut" },
+        { "text": "silverpoint", "aliases": [], "tier": "one-in-an-acadellion" },
+        { "text": "conte crayon", "aliases": ["Conté crayon"], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name an architectural style.",
+      "answers": [
+        { "text": "Gothic", "aliases": ["Gothic architecture"], "tier": "plankton" },
+        { "text": "Romanesque", "aliases": [], "tier": "schooler" },
+        { "text": "Baroque", "aliases": [], "tier": "rare" },
+        { "text": "Rococo", "aliases": [], "tier": "deep-cut" },
+        { "text": "Beaux-Arts", "aliases": ["Beaux Arts"], "tier": "one-in-an-acadellion" },
+        { "text": "Brutalist", "aliases": ["Brutalism"], "tier": "too-clever" }
+      ]
+    }
+  ]
+}

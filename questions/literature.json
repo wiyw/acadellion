@@ -1,0 +1,82 @@
+{
+  "subject": "Literature",
+  "prompts": [
+    {
+      "prompt": "Name a play by William Shakespeare.",
+      "answers": [
+        { "text": "Hamlet", "aliases": [], "tier": "plankton" },
+        { "text": "Romeo and Juliet", "aliases": [], "tier": "schooler" },
+        { "text": "King Lear", "aliases": [], "tier": "rare" },
+        { "text": "Julius Caesar", "aliases": [], "tier": "deep-cut" },
+        { "text": "Coriolanus", "aliases": [], "tier": "one-in-an-acadellion" },
+        { "text": "The Two Noble Kinsmen", "aliases": [], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name a literary device.",
+      "answers": [
+        { "text": "metaphor", "aliases": [], "tier": "plankton" },
+        { "text": "simile", "aliases": [], "tier": "schooler" },
+        { "text": "alliteration", "aliases": [], "tier": "rare" },
+        { "text": "synecdoche", "aliases": [], "tier": "deep-cut" },
+        { "text": "zeugma", "aliases": [], "tier": "one-in-an-acadellion" },
+        { "text": "chiasmus", "aliases": [], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name an epic poem.",
+      "answers": [
+        { "text": "The Odyssey", "aliases": ["Odyssey"], "tier": "plankton" },
+        { "text": "The Iliad", "aliases": ["Iliad"], "tier": "schooler" },
+        { "text": "The Aeneid", "aliases": ["Aeneid"], "tier": "rare" },
+        { "text": "Paradise Lost", "aliases": [], "tier": "deep-cut" },
+        { "text": "Epic of Gilgamesh", "aliases": ["Gilgamesh"], "tier": "one-in-an-acadellion" },
+        { "text": "The Divine Comedy", "aliases": ["Divine Comedy"], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name a Romantic poet.",
+      "answers": [
+        { "text": "William Wordsworth", "aliases": ["Wordsworth"], "tier": "plankton" },
+        { "text": "Samuel Taylor Coleridge", "aliases": ["Coleridge"], "tier": "schooler" },
+        { "text": "John Keats", "aliases": ["Keats"], "tier": "rare" },
+        { "text": "Percy Bysshe Shelley", "aliases": ["Shelley"], "tier": "deep-cut" },
+        { "text": "Novalis", "aliases": [], "tier": "one-in-an-acadellion" },
+        { "text": "William Blake", "aliases": ["Blake"], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name a dystopian novel.",
+      "answers": [
+        { "text": "1984", "aliases": ["Nineteen Eighty-Four"], "tier": "plankton" },
+        { "text": "Brave New World", "aliases": [], "tier": "schooler" },
+        { "text": "Fahrenheit 451", "aliases": [], "tier": "rare" },
+        { "text": "A Clockwork Orange", "aliases": [], "tier": "deep-cut" },
+        { "text": "We", "aliases": ["We by Zamyatin"], "tier": "one-in-an-acadellion" },
+        { "text": "The Road", "aliases": [], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name a figure from Greek mythology who appears in the Odyssey.",
+      "answers": [
+        { "text": "Odysseus", "aliases": ["Ulysses"], "tier": "plankton" },
+        { "text": "Aeolus", "aliases": [], "tier": "schooler" },
+        { "text": "Circe", "aliases": [], "tier": "rare" },
+        { "text": "Calypso", "aliases": [], "tier": "deep-cut" },
+        { "text": "Nausicaa", "aliases": [], "tier": "one-in-an-acadellion" },
+        { "text": "Tiresias", "aliases": ["Teiresias"], "tier": "too-clever" }
+      ]
+    },
+    {
+      "prompt": "Name a Nobel laureate in Literature.",
+      "answers": [
+        { "text": "Ernest Hemingway", "aliases": ["Hemingway"], "tier": "plankton" },
+        { "text": "Toni Morrison", "aliases": ["Morrison"], "tier": "schooler" },
+        { "text": "Gabriel García Márquez", "aliases": ["Garcia Marquez"], "tier": "rare" },
+        { "text": "Rabindranath Tagore", "aliases": ["Tagore"], "tier": "deep-cut" },
+        { "text": "Wole Soyinka", "aliases": ["Soyinka"], "tier": "one-in-an-acadellion" },
+        { "text": "Pearl S. Buck", "aliases": ["Pearl Buck"], "tier": "too-clever" }
+      ]
+    }
+  ]
+}

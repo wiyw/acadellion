@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acadellion · AcDec practice dive</title>
+  <meta name="description" content="Dive deep into the AcDec curriculum—rarer facts score deeper.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23051a29'/%3E%3Crect x='6' y='14' width='20' height='4' fill='%236af0bb'/%3E%3Crect x='10' y='10' width='12' height='4' fill='%2379cfdf'/%3E%3Crect x='14' y='18' width='4' height='8' fill='%23ff5896'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-screen="home">
+  <canvas id="ocean" aria-hidden="true"></canvas>
+  <div id="scanlines" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <header class="topbar">
+    <button id="homeBtn" class="quiet small-btn" type="button" title="Back to the surface">◂ SURFACE</button>
+    <div class="wordmark" aria-hidden="true">ACADELLION</div>
+    <button id="soundBtn" class="quiet small-btn" type="button" aria-pressed="true">♫ SOUND ON</button>
+  </header>
+
+  <main id="app">
+    <!-- ============ HOME ============ -->
+    <section id="screen-home" class="screen" aria-labelledby="homeTitle">
+      <div class="masthead">
+        <p class="eyebrow">ACADEMIC DECATHLON · PRACTICE DESCENT</p>
+        <h1 id="homeTitle">ACADELLION</h1>
+        <p class="tagline">Dive deep into the AcDec curriculum<span class="accent">—</span>rarer facts score deeper.</p>
+      </div>
+
+      <div class="panel launch-pad">
+        <div class="field">
+          <label class="field-label" for="subjectSelect">CHOOSE YOUR SUBJECT</label>
+          <select id="subjectSelect" disabled>
+            <option>Loading subjects…</option>
+          </select>
+        </div>
+        <p id="subjectBlurb" class="muted small" aria-live="polite"></p>
+        <button id="startBtn" class="primary big" type="button" disabled>▼ BEGIN DESCENT ▼</button>
+        <p class="muted small center">7 prompts · 25 seconds each · 6 rarity tiers</p>
+      </div>
+
+      <div class="panel tier-legend">
+        <h2>HOW SCORING SINKS</h2>
+        <p class="muted small">The rarer an answer is, the deeper it takes you. 1 point = 10 metres.</p>
+        <ul id="tierList" class="tier-list"></ul>
+      </div>
+
+      <div class="panel depth-zones">
+        <h2>THE WATER COLUMN</h2>
+        <ol id="zoneList" class="zone-list"></ol>
+      </div>
+    </section>
+
+    <!-- ============ PLAY ============ -->
+    <section id="screen-play" class="screen" hidden aria-labelledby="promptText">
+      <div class="hud" role="status" aria-live="off">
+        <div class="hud-cell">
+          <span class="hud-label">DEPTH</span>
+          <span id="hudDepth" class="hud-value">0 m</span>
+          <span id="hudZone" class="hud-sub">Surface</span>
+        </div>
+        <div class="hud-cell center">
+          <span id="hudRound" class="hud-label">PROMPT 1 OF 7</span>
+          <div id="roundBlocks" class="round-blocks" aria-hidden="true"></div>
+        </div>
+        <div class="hud-cell right">
+          <span class="hud-label">SCORE</span>
+          <span id="hudScore" class="hud-value">0</span>
+        </div>
+      </div>
+
+      <div class="depth-track" aria-hidden="true">
+        <div class="depth-zones-bg"></div>
+        <div id="depthFill" class="depth-fill"></div>
+        <div id="depthMarker" class="depth-marker">▼</div>
+      </div>
+
+      <div class="panel question-card">
+        <div id="promptEyebrow" class="eyebrow">PROMPT 1 OF 7 · SCIENCE</div>
+        <h2 id="promptText" class="prompt"></h2>
+
+        <div class="timer-row" aria-hidden="true">
+          <span id="clock" class="clock" aria-label="Seconds remaining">25</span>
+          <div class="time-bar"><i id="timeBar"></i></div>
+        </div>
+
+        <form id="answerForm" autocomplete="off" novalidate>
+          <label class="sr-only" for="guess">Your answer</label>
+          <div class="input-row">
+            <input id="guess" class="answer-input" type="text" maxlength="150" spellcheck="false" placeholder="type your answer…" aria-describedby="answerNote">
+            <button id="submitBtn" class="primary" type="submit">DIVE</button>
+          </div>
+          <div class="below-input">
+            <p id="answerNote" class="inline-note" role="status" aria-live="polite"></p>
+            <button id="skipBtn" class="quiet small-btn" type="button">skip →</button>
+          </div>
+          <div id="suggestionChips" class="suggestion-chips" hidden></div>
+        </form>
+      </div>
+
+      <div id="feedback" class="panel feedback" hidden>
+        <div id="feedbackBadge" class="tier-badge">
+          <span id="feedbackGlyph" class="tier-glyph" aria-hidden="true">◈</span>
+          <span>
+            <strong id="feedbackTier">Rare</strong>
+            <small id="feedbackPoints">+60 pts · sink 600 m</small>
+          </span>
+        </div>
+        <p id="feedbackLine" class="feedback-line"></p>
+        <div id="feedbackReveal" class="feedback-reveal"></div>
+        <button id="nextBtn" class="primary" type="button">DESCEND ▼</button>
+      </div>
+    </section>
+
+    <!-- ============ END ============ -->
+    <section id="screen-end" class="screen" hidden aria-labelledby="endTitle">
+      <div class="panel results-head">
+        <div id="endSubject" class="eyebrow">SCIENCE · DIVE COMPLETE</div>
+        <h1 id="endTitle">YOU SURFACED.</h1>
+        <div class="big-depth"><span id="endDepth">0</span><span class="unit">m</span></div>
+        <p id="endZone" class="zone-callout">Sunlight Zone</p>
+        <p id="endSummary" class="muted"></p>
+        <div id="tierBreakdown" class="tier-breakdown"></div>
+        <div class="results-actions">
+          <button id="playAgainBtn" class="primary" type="button">DIVE AGAIN</button>
+          <button id="switchSubjectBtn" type="button">SWITCH SUBJECT</button>
+        </div>
+      </div>
+
+      <section class="panel study-review" aria-labelledby="reviewTitle">
+        <h2 id="reviewTitle">STUDY REVIEW</h2>
+        <p class="muted small">Every prompt from this dive, what you answered, and the rare facts worth stealing for your team.</p>
+        <div class="table-wrap">
+          <table id="reviewTable">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Prompt</th>
+                <th scope="col">Your answer</th>
+                <th scope="col">Top answers to learn</th>
+              </tr>
+            </thead>
+            <tbody id="reviewBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="end-grid">
+        <section class="panel leaderboard" id="leaderboardPanel" aria-labelledby="leaderboardTitle">
+          <h2 id="leaderboardTitle">CLASS LEADERBOARD</h2>
+          <div id="leaderboardSetup">
+            <form id="scoreForm" class="score-form">
+              <label class="field-label" for="playerName">DISPLAY NAME</label>
+              <div class="input-row">
+                <input id="playerName" type="text" maxlength="40" placeholder="your name or nickname" autocomplete="nickname">
+                <button id="submitScoreBtn" class="primary" type="submit">SUBMIT SCORE</button>
+              </div>
+            </form>
+            <div class="leaderboard-tools">
+              <label class="field-label" for="leaderboardFilter">FILTER</label>
+              <select id="leaderboardFilter">
+                <option value="">All Subjects</option>
+              </select>
+              <button id="refreshBoardBtn" class="quiet small-btn" type="button">↻ REFRESH</button>
+            </div>
+            <ol id="leaderboardList" class="leaderboard-list"></ol>
+            <p id="leaderboardStatus" class="muted small" role="status" aria-live="polite"></p>
+          </div>
+          <p id="leaderboardUnlinked" class="muted small" hidden>
+            The class leaderboard isn't linked yet. Add your Google Apps Script Web App URL to
+            <code>APPS_SCRIPT_URL</code> in <code>app.js</code> (see <code>README.md</code>), or keep
+            playing with your local run history below.
+          </p>
+        </section>
+
+        <section class="panel history" aria-labelledby="historyTitle">
+          <h2 id="historyTitle">PERSONAL BEST &amp; RECENT RUNS</h2>
+          <p id="personalBest" class="personal-best"></p>
+          <ol id="historyList" class="history-list"></ol>
+        </section>
+      </div>
+
+      <div class="row center-row">
+        <button id="backHomeBtn" class="quiet" type="button">BACK TO SURFACE</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
