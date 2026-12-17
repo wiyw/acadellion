@@ -6,7 +6,7 @@
  * Sheet setup:
  *   Tab "Questions" with the columns
  *     Section | Subsection | Prompt | Answer | Aliases | Tier
- *   - Section is the AcDec subject (Art, Economics, ...); Subsection is the
+ *   - Section is the Acadec subject (Art, Economics, ...); Subsection is the
  *     part of the Power Guide (Art Fundamentals, ...). Both are optional to
  *     fill for a general question - use any label you like.
  *   - Rows with the same Section, Subsection and Prompt belong to the same prompt.

@@ -1,7 +1,7 @@
 "use strict";
 
 /* =========================================================
-   ACADELLION - AcDec practice dive
+   ACADELLION - Acadec practice dive
    A static, GitHub-Pages-friendly game. No build step.
    Sections:
      1. Config & data
@@ -605,7 +605,7 @@ async function loadQuestionSheet() {
       id: "mixed",
       name: "Mixed Super Quiz",
       mixed: true,
-      blurb: "Seven prompts, one from each subject - the AcDec Super Quiz experience.",
+      blurb: "Seven prompts, one from each subject - the Acadec Super Quiz experience.",
     });
   }
   return subjects;

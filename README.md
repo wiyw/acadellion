@@ -1,6 +1,6 @@
 # Acadellion
 
-> Dive deep into the AcDec curriculum—rarer facts score deeper.
+> Dive deep into the Acadec curriculum—rarer facts score deeper.
 
 Acadellion is a static Academic Decathlon practice game inspired by the ocean-descent
 format of [Krillion](https://krillion.io) (built from the open-source
@@ -113,7 +113,7 @@ the leaderboard and stay fully local.
 > preflight. If you change the fetch to send `Content-Type: application/json`, submissions
 > will start failing with CORS errors.
 
-## Adding AcDec questions
+## Adding Acadec questions
 
 The question bank starts empty - everything in it is yours. Questions are split by
 section and subsection, one file per subsection:
